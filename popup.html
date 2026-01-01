@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Instagram Fake Remover</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>حذف فالور فیک</h1>
+      <button id="settingsBtn" title="تنظیمات">⚙️</button>
+    </header>
+
+    <div class="status-panel">
+      <div class="status-indicator" id="statusIndicator">
+        <span class="dot"></span>
+        <span id="statusText">آماده</span>
+      </div>
+      <div class="controls">
+        <button id="startBtn" class="btn primary">شروع (حذف خودکار)</button>
+        <button id="dryRunBtn" class="btn warning" style="background-color: #f39c12; color: white;">شروع (حالت آزمایشی)</button>
+        <button id="pauseBtn" class="btn secondary" disabled>توقف موقت</button>
+        <button id="stopBtn" class="btn danger" disabled>توقف کامل</button>
+      </div>
+      <div style="margin-top: 10px; display: flex; gap: 5px;">
+        <button id="exportWhitelistBtn" style="width: 50%; background: #27ae60; color: white; border: none; padding: 8px; border-radius: 4px; cursor: pointer;">📥 پشتیبان‌گیری (وایت‌لیست)</button>
+        <button id="dashboardBtn" style="width: 50%; background: #6c5ce7; color: white; border: none; padding: 8px; border-radius: 4px; cursor: pointer;">📊 باز کردن داشبورد</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-item">
+        <label>کل فالورها</label>
+        <span id="statTotal">0</span>
+      </div>
+      <div class="stat-item">
+        <label>بررسی شده</label>
+        <span id="statAnalyzed">0</span>
+      </div>
+      <div class="stat-item">
+        <label>فیک پیدا شده</label>
+        <span id="statFake">0</span>
+      </div>
+      <div class="stat-item">
+        <label>حذف شده</label>
+        <span id="statRemoved">0</span>
+      </div>
+      <div class="stat-item">
+        <label>رفتار انسانی</label>
+        <span id="statHuman">0</span>
+      </div>
+    </div>
+
+    <div class="logs-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+        <h3 style="margin: 0;">گزارش فعالیت</h3>
+        <div>
+          <button id="downloadReportBtn" title="دانلود گزارش کامل (CSV)" style="background: none; border: none; cursor: pointer; font-size: 1.2em; margin-left: 5px;">📊</button>
+          <button id="downloadLogsBtn" title="دانلود لاگ سیستم (TXT)" style="background: none; border: none; cursor: pointer; font-size: 1.2em;">📥</button>
+        </div>
+      </div>
+      <div class="filter-bar" style="display: flex; gap: 5px; margin-bottom: 5px;">
+        <input type="text" id="logSearchInput" placeholder="جستجو در لاگ‌ها..." style="flex: 1; padding: 5px; border-radius: 4px; border: 1px solid #ddd; font-family: inherit;">
+        <select id="logFilterType" style="padding: 5px; border-radius: 4px; border: 1px solid #ddd; font-family: inherit;">
+          <option value="all">همه</option>
+          <option value="info">اطلاعات</option>
+          <option value="success">موفق</option>
+          <option value="warning">هشدار</option>
+          <option value="error">خطا</option>
+        </select>
+      </div>
+      <div id="logsContainer" class="logs-container">
+        <div class="log-entry info">افزونه آماده است...</div>
+      </div>
+    </div>
+
+    <div class="developer-info">
+      <div class="dev-header">درباره توسعه‌دهنده</div>
+      <div class="dev-item">
+        <span class="dev-icon">👤</span>
+        <span class="dev-text">محمدجواد عرشیان</span>
+      </div>
+      <div class="dev-item">
+        <span class="dev-icon">🏢</span>
+        <span class="dev-text">موسسه فرهنگی هنری رویش</span>
+      </div>
+      <div class="dev-item">
+        <span class="dev-icon">🌐</span>
+        <a href="https://rooyesh.net" target="_blank" class="dev-link">rooyesh.net</a>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
